@@ -1,13 +1,16 @@
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
+const repoDir = process.env.MAKEFUN_BOT_DIR || dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 mkdirSync(outDir, { recursive: true });
-cpSync('game', join(outDir, 'game'), { recursive: true });
-if (existsSync('screenshots')) {
-  cpSync('screenshots', join(outDir, 'screenshots'), { recursive: true });
+cpSync(join(repoDir, 'game'), join(outDir, 'game'), { recursive: true });
+const screenshotsDir = join(repoDir, 'screenshots');
+if (existsSync(screenshotsDir)) {
+  cpSync(screenshotsDir, join(outDir, 'screenshots'), { recursive: true });
 } else {
   mkdirSync(join(outDir, 'screenshots'), { recursive: true });
 }
