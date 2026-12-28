@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ice Sheet Curling</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+    <div class="rink-wrap">
+      <canvas id="rink-canvas" width="460" height="820"></canvas>
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h2 id="overlay-title">End Complete</h2>
+          <p id="overlay-body"></p>
+          <button id="overlay-btn" type="button">Next End</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <header class="title-block">
+        <h1>Ice Sheet Curling</h1>
+        <p class="subtitle">4 Ends &middot; 6 Stones Each</p>
+      </header>
+
+      <section class="scoreboard" aria-label="Scoreboard">
+        <div class="sb-row sb-meta">
+          <span>End <strong id="sb-end">1</strong> / 4</span>
+          <span id="sb-turn" class="turn-badge red">Your Turn</span>
+        </div>
+
+        <div class="team-card red-team">
+          <div class="team-header">
+            <span class="stone-dot red"></span>
+            <span class="team-name">You (Red)</span>
+            <span id="hammer-red" class="hammer-badge hidden" title="Hammer (Last Stone)">HAMMER</span>
+          </div>
+          <div class="team-stats">
+            <div>Score: <strong id="score-red">0</strong></div>
+            <div>Stones: <strong id="stones-red">6</strong></div>
+          </div>
+        </div>
+
+        <div class="team-card yellow-team">
+          <div class="team-header">
+            <span class="stone-dot yellow"></span>
+            <span class="team-name">CPU (Yellow)</span>
+            <span id="hammer-yellow" class="hammer-badge hidden" title="Hammer (Last Stone)">HAMMER</span>
+          </div>
+          <div class="team-stats">
+            <div>Score: <strong id="score-yellow">0</strong></div>
+            <div>Stones: <strong id="stones-yellow">6</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-panel">
+        <div id="status-text" class="status-text">Move mouse to aim. Hold click to charge, release to throw.</div>
+        <div class="meter-group">
+          <label for="power-fill">Power</label>
+          <div class="meter-bar"><div id="power-fill" class="meter-fill"></div></div>
+        </div>
+        <div class="meter-group">
+          <label>Curl: <span id="curl-label">0.0</span></label>
+        </div>
+      </section>
+
+      <section class="controls-help">
+        <h3>Controls</h3>
+        <ul>
+          <li><strong>Mouse</strong>: Aim &amp; hold to charge</li>
+          <li><strong>Release</strong>: Throw stone</li>
+          <li><strong>A / D</strong> or <strong>&larr; / &rarr;</strong>: Curl while sliding</li>
+          <li><strong>Space</strong> or <strong>Mouse</strong>: Sweep ice</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
